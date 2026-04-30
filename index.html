@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haroon Haider — IT & Network Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#04080f;--surface:#080f1a;--card:#0b1422;--border:#152638;--border2:#1e3a5f;
+    --accent:#00c8ff;--accent2:#00ffaa;--accent3:#ff7b2c;--accent4:#a78bfa;
+    --text:#ddeeff;--muted:#5a7fa0;
+    --mono:'Share Tech Mono',monospace;--head:'Orbitron',sans-serif;--body:'Exo 2',sans-serif;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,200,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,.025) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;background:rgba(4,8,15,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+  .logo{font-family:var(--head);font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:3px}
+  .logo em{color:var(--accent2);font-style:normal}
+  nav ul{list-style:none;display:flex;gap:1.8rem}
+  nav a{text-decoration:none;color:var(--muted);font-family:var(--mono);font-size:.68rem;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
+  nav a:hover{color:var(--accent)}
+
+  /* HERO */
+  .hero{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:80px 5% 4rem;gap:3rem}
+  .status-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,170,.07);border:1px solid rgba(0,255,170,.25);padding:6px 16px;font-family:var(--mono);font-size:.66rem;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.8rem;animation:fadeUp .6s ease both}
+  .pulse-dot{width:7px;height:7px;background:var(--accent2);border-radius:50%;animation:pulse 1.8s infinite}
+  .hero-name{font-family:var(--head);font-size:clamp(2rem,4.5vw,3.8rem);font-weight:900;line-height:1.05;letter-spacing:-1px;color:var(--text);margin-bottom:.4rem;animation:fadeUp .6s ease .1s both}
+  .hero-title{font-family:var(--head);font-size:clamp(.9rem,1.8vw,1.3rem);font-weight:500;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px;margin-bottom:1.6rem;animation:fadeUp .6s ease .15s both}
+  .hero-desc{font-size:.92rem;color:var(--muted);line-height:1.8;max-width:500px;margin-bottom:1.6rem;animation:fadeUp .6s ease .2s both}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2rem;animation:fadeUp .6s ease .25s both}
+  .meta-item{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:1px}
+  .meta-item b{color:var(--accent)}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .6s ease .3s both}
+  .btn-cyan{background:var(--accent);color:var(--bg);padding:12px 28px;font-family:var(--head);font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all .2s;display:inline-block}
+  .btn-cyan:hover{background:var(--accent2);transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--accent);color:var(--accent);padding:12px 28px;font-family:var(--head);font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .2s;display:inline-block}
+  .btn-ghost:hover{background:rgba(0,200,255,.08);transform:translateY(-2px)}
+
+  /* TERMINAL */
+  .hero-right{animation:fadeUp .7s ease .35s both}
+  .terminal{background:var(--surface);border:1px solid var(--border2);border-radius:6px;overflow:hidden;box-shadow:0 0 40px rgba(0,200,255,.06)}
+  .term-bar{background:var(--card);padding:10px 14px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--border)}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
+  .term-file{font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-left:auto}
+  .term-body{padding:1.3rem 1.5rem;font-family:var(--mono);font-size:.74rem;line-height:1.95}
+  .tl{display:flex;gap:8px}
+  .tp{color:var(--accent2)}.tc{color:var(--text)}.to{color:var(--muted);padding-left:1.2rem}
+  .to.c{color:var(--accent)}.to.g{color:var(--accent2)}.to.o{color:var(--accent3)}.to.v{color:var(--accent4)}
+  .cursor{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:middle;animation:blink 1s step-end infinite}
+
+  /* STATS */
+  .stats-bar{position:relative;z-index:1;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+  .stat-num{font-family:var(--head);font-size:2rem;font-weight:900;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+  .stat-label{font-family:var(--mono);font-size:.62rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+
+  /* SECTIONS */
+  section{position:relative;z-index:1;padding:5rem 5%}
+  .sec-label{font-family:var(--mono);font-size:.66rem;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:.4rem}
+  .sec-title{font-family:var(--head);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;color:var(--text);margin-bottom:.6rem;letter-spacing:1px}
+  .sec-title span{color:var(--accent)}
+  .sec-sub{font-size:.86rem;color:var(--muted);margin-bottom:2.8rem;max-width:600px;line-height:1.7}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:0 5%}
+
+  /* SKILLS GRID */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+  .sk-card{background:var(--card);border:1px solid var(--border);padding:1.4rem 1.6rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;cursor:default}
+  .sk-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .sk-card.c-cyan::after{background:var(--accent)}.sk-card.c-green::after{background:var(--accent2)}
+  .sk-card.c-orange::after{background:var(--accent3)}.sk-card.c-purple::after{background:var(--accent4)}
+  .sk-card:hover{transform:translateY(-4px)}
+  .sk-card.c-cyan:hover{border-color:var(--accent)}.sk-card.c-green:hover{border-color:var(--accent2)}
+  .sk-card.c-orange:hover{border-color:var(--accent3)}.sk-card.c-purple:hover{border-color:var(--accent4)}
+  .sk-card:hover::after{transform:scaleX(1)}
+  .sk-icon{font-size:1.6rem;margin-bottom:.7rem}
+  .sk-card h3{font-family:var(--head);font-size:.74rem;font-weight:700;letter-spacing:1.5px;color:var(--text);margin-bottom:.8rem;text-transform:uppercase}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-family:var(--mono);font-size:.63rem;padding:3px 9px;border-radius:2px;letter-spacing:.5px}
+  .tag.c{color:var(--accent);background:rgba(0,200,255,.07);border:1px solid rgba(0,200,255,.18)}
+  .tag.g{color:var(--accent2);background:rgba(0,255,170,.07);border:1px solid rgba(0,255,170,.18)}
+  .tag.o{color:var(--accent3);background:rgba(255,123,44,.07);border:1px solid rgba(255,123,44,.18)}
+  .tag.v{color:var(--accent4);background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.18)}
+
+  /* SKILL BARS */
+  .bars-wrap{margin-top:2.8rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .bars-label{font-family:var(--mono);font-size:.66rem;letter-spacing:2px;margin-bottom:1.2rem;text-transform:uppercase}
+  .bars-label.c{color:var(--accent)}.bars-label.v{color:var(--accent4)}
+  .skill-bars{display:flex;flex-direction:column;gap:1rem}
+  .bar-row-label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-bottom:4px;letter-spacing:1px}
+  .bar-row-label span{color:var(--accent)}
+  .bar-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:2px;animation:growBar 1.2s ease both}
+  .bar-fill.cyan{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+  .bar-fill.purple{background:linear-gradient(90deg,var(--accent4),#c4b5fd)}
+  @keyframes growBar{from{width:0!important}}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding-left:2rem}
+  .timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),var(--border),transparent)}
+  .tl-item{position:relative;margin-bottom:2.8rem}
+  .tl-item::before{content:'';position:absolute;left:-2rem;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 8px var(--accent)}
+  .tl-item:nth-child(2)::before{background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
+  .tl-item:nth-child(3)::before{background:var(--accent3);box-shadow:0 0 8px var(--accent3)}
+  .tl-date{font-family:var(--mono);font-size:.66rem;color:var(--accent3);letter-spacing:2px;margin-bottom:.3rem;text-transform:uppercase}
+  .tl-role{font-family:var(--head);font-size:.95rem;font-weight:700;color:var(--text);letter-spacing:.5px;margin-bottom:.15rem}
+  .tl-org{font-size:.8rem;color:var(--accent);margin-bottom:.9rem}
+  .tl-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+  .tl-list li{display:flex;align-items:flex-start;gap:10px;font-size:.82rem;color:var(--muted);line-height:1.6}
+  .tl-list li::before{content:'▸';color:var(--accent2);flex-shrink:0;margin-top:2px;font-size:.72rem}
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.4rem}
+  .proj-card{background:var(--card);border:1px solid var(--border);padding:1.8rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+  .proj-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .proj-num{font-family:var(--mono);font-size:.6rem;color:var(--accent3);letter-spacing:3px;margin-bottom:.8rem;text-transform:uppercase}
+  .proj-card h3{font-family:var(--head);font-size:.85rem;font-weight:700;color:var(--text);letter-spacing:.5px;margin-bottom:.5rem}
+  .proj-loc{font-family:var(--mono);font-size:.66rem;color:var(--accent2);margin-bottom:.9rem;letter-spacing:1px}
+  .proj-card p{font-size:.8rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:5px}
+
+  /* CERTS */
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.2rem}
+  .cert-card{background:var(--card);border:1px solid var(--border);padding:1.5rem;text-align:center;transition:all .3s;position:relative;overflow:hidden}
+  .cert-card:hover{border-color:var(--accent2);transform:translateY(-4px)}
+  .cert-card::before{content:'';position:absolute;top:-1px;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,var(--accent2),transparent);opacity:0;transition:opacity .3s}
+  .cert-card:hover::before{opacity:1}
+  .cert-ico{font-size:2rem;margin-bottom:.7rem;display:block}
+  .cert-name{font-family:var(--head);font-size:.72rem;font-weight:700;color:var(--accent2);letter-spacing:1px;margin-bottom:.3rem;text-transform:uppercase}
+  .cert-issuer{font-family:var(--mono);font-size:.63rem;color:var(--muted);letter-spacing:1px}
+
+  /* CONTACT */
+  .contact-wrap{max-width:660px;margin:0 auto;background:var(--card);border:1px solid var(--border2);padding:3rem;text-align:center;position:relative;overflow:hidden}
+  .contact-wrap::before{content:'';position:absolute;top:-1px;left:15%;right:15%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent)}
+  .contact-wrap p{font-size:.88rem;color:var(--muted);line-height:1.8;margin-bottom:2.2rem}
+  .contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1.8rem}
+  .c-link{font-family:var(--mono);font-size:.7rem;color:var(--accent);text-decoration:none;letter-spacing:2px;display:flex;align-items:center;gap:7px;transition:color .2s}
+  .c-link:hover{color:var(--accent2)}
+
+  footer{position:relative;z-index:1;text-align:center;padding:1.8rem;border-top:1px solid var(--border);font-family:var(--mono);font-size:.63rem;color:var(--muted);letter-spacing:2px}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.5)}}
+  @keyframes blink{50%{opacity:0}}
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;padding:6rem 5% 3rem}
+    .stats-bar{grid-template-columns:repeat(2,1fr)}
+    .bars-wrap{grid-template-columns:1fr}
+  }
+  @media(max-width:600px){
+    nav ul{display:none}
+    .stats-bar{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">HAROON<em>::</em>HH</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div>
+    <div class="status-pill"><div class="pulse-dot"></div>Open to Opportunities in Pakistan</div>
+    <h1 class="hero-name">Haroon Haider</h1>
+    <p class="hero-title">IT &amp; Network Engineer · Cloud &amp; Systems</p>
+    <p class="hero-desc">3+ years building enterprise network infrastructure, multi-site data centers, and cloud platforms. From FortiGate firewalls to Kubernetes clusters — I design, deploy, and secure it all.</p>
+    <div class="hero-meta">
+      <div class="meta-item"><b>📍</b> Faisalabad, Pakistan</div>
+      <div class="meta-item"><b>📞</b> +92 307-1840127</div>
+      <div class="meta-item"><b>✉</b> dmharoonhaider@gmail.com</div>
+      <div class="meta-item"><b>🔗</b> linkedin: haroonhaider-it</div>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-cyan">View Projects</a>
+      <a href="#contact" class="btn-ghost">Hire Me</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+        <span class="term-file">haroon@netops ~ status.sh</span>
+      </div>
+      <div class="term-body">
+        <div class="tl"><span class="tp">$</span><span class="tc">whoami --verbose</span></div>
+        <div class="to c">Haroon Haider | IT &amp; Network Engineer</div>
+        <div class="to">Experience: 3+ years | Faisalabad, Pakistan</div>
+        <br>
+        <div class="tl"><span class="tp">$</span><span class="tc">show certifications</span></div>
+        <div class="to g">✔ CCNA + CCNP — Cisco Certified</div>
+        <div class="to g">✔ Azure AZ-900 — Microsoft</div>
+        <div class="to g">✔ NSE — Fortinet FortiGate</div>
+        <div class="to g">✔ Aviatrix Multicloud Associate</div>
+        <div class="to g">✔ Cyber Security — NAVTTC</div>
+        <br>
+        <div class="tl"><span class="tp">$</span><span class="tc">show stack</span></div>
+        <div class="to c">Cisco · FortiGate · Ruckus · Huawei OLT</div>
+        <div class="to o">Docker · Kubernetes · Ansible · Jenkins</div>
+        <div class="to v">Azure · AWS · Windows Server · Linux</div>
+        <br>
+        <div class="tl"><span class="tp">$</span><span class="tc">ping career-status</span></div>
+        <div class="to g">Reply: ACTIVE — Open to new connections</div>
+        <br>
+        <div class="tl"><span class="tp">$</span><span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div><span class="stat-num">3+</span><span class="stat-label">Years Experience</span></div>
+  <div><span class="stat-num">3</span><span class="stat-label">Data Centers Built</span></div>
+  <div><span class="stat-num">1000+</span><span class="stat-label">Users Supported</span></div>
+  <div><span class="stat-num">5</span><span class="stat-label">Certifications</span></div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">// 01 — technical expertise</div>
+  <h2 class="sec-title">Core <span>Skills</span></h2>
+  <p class="sec-sub">Multi-domain engineer covering networking, security, cloud platforms, DevOps automation, and Windows/Linux systems administration.</p>
+
+  <div class="skills-grid">
+    <div class="sk-card c-cyan">
+      <div class="sk-icon">🔀</div>
+      <h3>Routing &amp; Switching</h3>
+      <div class="tags">
+        <span class="tag c">OSPF</span><span class="tag c">EIGRP</span><span class="tag c">BGP</span>
+        <span class="tag c">VLANs</span><span class="tag c">Trunking</span><span class="tag c">EtherChannel</span>
+        <span class="tag c">STP/RSTP</span><span class="tag c">NAT/PAT</span><span class="tag c">QoS</span>
+        <span class="tag c">Load Balancing</span><span class="tag c">ACLs</span>
+      </div>
+    </div>
+
+    <div class="sk-card c-orange">
+      <div class="sk-icon">🔥</div>
+      <h3>Firewall &amp; Security</h3>
+      <div class="tags">
+        <span class="tag o">Fortinet FortiGate</span><span class="tag o">IPS/IDS</span>
+        <span class="tag o">Zone-Based Policy</span><span class="tag o">DMZ</span>
+        <span class="tag o">Site-to-Site VPN</span><span class="tag o">SSL Inspection</span>
+        <span class="tag o">URL Filtering</span><span class="tag o">Aviatrix Multicloud</span>
+        <span class="tag o">Network Segmentation</span>
+      </div>
+    </div>
+
+    <div class="sk-card c-green">
+      <div class="sk-icon">🖥️</div>
+      <h3>Windows Server &amp; AD</h3>
+      <div class="tags">
+        <span class="tag g">AD DS</span><span class="tag g">GPO</span>
+        <span class="tag g">DNS Server</span><span class="tag g">DHCP Server</span>
+        <span class="tag g">File Server (NTFS)</span><span class="tag g">Print Server</span>
+        <span class="tag g">RDS</span><span class="tag g">Server 2019/2022</span>
+        <span class="tag g">FOG Server</span>
+      </div>
+    </div>
+
+    <div class="sk-card c-cyan">
+      <div class="sk-icon">☁️</div>
+      <h3>Cloud Platforms</h3>
+      <div class="tags">
+        <span class="tag c">Azure VMs &amp; AKS</span><span class="tag c">Azure AD</span>
+        <span class="tag c">M365 Admin</span><span class="tag c">Exchange Online</span>
+        <span class="tag c">AWS EC2/VPC/EKS</span><span class="tag c">Google Workspace</span>
+        <span class="tag c">Cloud Security Groups</span>
+      </div>
+    </div>
+
+    <div class="sk-card c-purple">
+      <div class="sk-icon">⚙️</div>
+      <h3>DevOps &amp; Automation</h3>
+      <div class="tags">
+        <span class="tag v">Docker &amp; Compose</span><span class="tag v">Kubernetes / Helm</span>
+        <span class="tag v">Ansible Playbooks</span><span class="tag v">Jenkins CI/CD</span>
+        <span class="tag v">Tekton / Argo</span><span class="tag v">GitHub / GitLab</span>
+        <span class="tag v">Python (Basic)</span><span class="tag v">Bash / PowerShell</span>
+      </div>
+    </div>
+
+    <div class="sk-card c-green">
+      <div class="sk-icon">📊</div>
+      <h3>Monitoring &amp; Systems</h3>
+      <div class="tags">
+        <span class="tag g">LibreNMS</span><span class="tag g">Nagios</span>
+        <span class="tag g">Grafana</span><span class="tag g">SolarWinds</span>
+        <span class="tag g">Linux Ubuntu/RHEL</span><span class="tag g">Nginx / Apache</span>
+        <span class="tag g">Maven / Gradle</span><span class="tag g">JIRA / Confluence</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proficiency Bars -->
+  <div class="bars-wrap">
+    <div>
+      <p class="bars-label c">Networking Proficiency</p>
+      <div class="skill-bars">
+        <div><div class="bar-row-label">Cisco Routing &amp; Switching <span>95%</span></div><div class="bar-track"><div class="bar-fill cyan" style="width:95%"></div></div></div>
+        <div><div class="bar-row-label">Fortinet FortiGate <span>88%</span></div><div class="bar-track"><div class="bar-fill cyan" style="width:88%"></div></div></div>
+        <div><div class="bar-row-label">Windows Server / Active Directory <span>90%</span></div><div class="bar-track"><div class="bar-fill cyan" style="width:90%"></div></div></div>
+        <div><div class="bar-row-label">Azure &amp; Microsoft 365 <span>80%</span></div><div class="bar-track"><div class="bar-fill cyan" style="width:80%"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="bars-label v">DevOps &amp; Automation</p>
+      <div class="skill-bars">
+        <div><div class="bar-row-label">Docker &amp; Kubernetes <span>78%</span></div><div class="bar-track"><div class="bar-fill purple" style="width:78%"></div></div></div>
+        <div><div class="bar-row-label">Ansible &amp; Jenkins CI/CD <span>75%</span></div><div class="bar-track"><div class="bar-fill purple" style="width:75%"></div></div></div>
+        <div><div class="bar-row-label">Linux Administration <span>82%</span></div><div class="bar-track"><div class="bar-fill purple" style="width:82%"></div></div></div>
+        <div><div class="bar-row-label">Python / Bash Scripting <span>65%</span></div><div class="bar-track"><div class="bar-fill purple" style="width:65%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">// 02 — work history</div>
+  <h2 class="sec-title">Professional <span>Experience</span></h2>
+  <p class="sec-sub">From network trainee to leading multi-campus data center deployments at a national university.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">2024 – Present</div>
+      <div class="tl-role">Assistant IT &amp; Network Engineer</div>
+      <div class="tl-org">FAST National University — CFD Campus, Faisalabad</div>
+      <ul class="tl-list">
+        <li>Led end-to-end Data Center deployments at FAST-NU Multan, Faisalabad, and Chiniot campuses — network, server, storage, and application stack.</li>
+        <li>Manage and maintain 100+ systems including GPU workstations, lab servers, core switches, and Ruckus wireless access points.</li>
+        <li>Administer Active Directory: OU design, user/group provisioning, GPO enforcement, and account lifecycle management.</li>
+        <li>Configure Windows Server 2019/2022 roles: DNS, DHCP, File Server (NTFS), Print Server for 50+ networked printers.</li>
+        <li>Administer Microsoft 365 and Google Workspace: licenses, shared mailboxes, Exchange Online, Teams, device policies.</li>
+        <li>Deploy OS images across all labs via FOG Server — reducing OS rollout time by 80%.</li>
+        <li>Maintain 99%+ network uptime across campus LAN/WAN, inter-VLAN routing, Fortinet firewall, and Ruckus Wi-Fi.</li>
+        <li>Provide Tier-1 &amp; Tier-2 IT support to 1,000+ students, faculty, and staff.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">2023 – 2024</div>
+      <div class="tl-role">IT Support &amp; Network Technician</div>
+      <div class="tl-org">Cotton Art Printer Factory, Faisalabad</div>
+      <ul class="tl-list">
+        <li>Managed daily LAN/WAN operations: switch/router configuration, VLANs, troubleshooting, and bandwidth monitoring.</li>
+        <li>Administered Windows Server — user accounts, File Server shares, Print Server, and daily backups.</li>
+        <li>Configured Outlook/Exchange mail clients and managed corporate email accounts.</li>
+        <li>Performed hardware maintenance, workstation builds, OS installations, and printer setup.</li>
+        <li>Documented network topology and maintained continuous factory network uptime.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">2022 – 2023</div>
+      <div class="tl-role">Network Trainee</div>
+      <div class="tl-org">Corvit Systems, Faisalabad</div>
+      <ul class="tl-list">
+        <li>Gained hands-on CCNA-level skills: routing protocols, switching, subnetting, VLANs, and network troubleshooting.</li>
+        <li>Supported lab setups, device configuration, and firewall policy reviews under senior engineers.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label">// 03 — key projects</div>
+  <h2 class="sec-title">Featured <span>Projects</span></h2>
+  <p class="sec-sub">Real-world enterprise deployments — from ground-up data centers to multi-campus cloud infrastructure.</p>
+
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-num">Project 001 · 2024</div>
+      <h3>Data Center Build &amp; Deployment</h3>
+      <div class="proj-loc">📍 FAST-NU Multan Campus — 500+ Users</div>
+      <p>Complete ground-up data center deployment. Configured Cisco routers &amp; core switches (VLANs, STP, redundant uplinks), FortiGate firewall (IPS/IDS, VPN, URL filtering), Ruckus Wireless Controller, Huawei OLT for GPON fiber, NSE storage enclosure, Moodle LMS, CMS helpdesk, and LibreNMS monitoring.</p>
+      <div class="proj-tags">
+        <span class="tag c">Cisco</span><span class="tag o">FortiGate</span><span class="tag g">Ruckus</span>
+        <span class="tag c">Huawei OLT</span><span class="tag g">Windows Server</span>
+        <span class="tag v">LibreNMS</span><span class="tag o">Moodle LMS</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">Project 002 · 2024–Present</div>
+      <h3>Multi-Site Data Center — Faisalabad &amp; Chiniot</h3>
+      <div class="proj-loc">📍 FAST-NU Multi-Campus Deployment</div>
+      <p>Standardized infrastructure, security, and service delivery across two campuses. Implemented EtherChannel, site-to-site VPN, SSL inspection, RAID storage, and a compute cluster for FYP hosting with load balancing and failover. SNMP-based monitoring via LibreNMS across all sites.</p>
+      <div class="proj-tags">
+        <span class="tag c">Multi-Site VPN</span><span class="tag o">SSL Inspection</span>
+        <span class="tag c">EtherChannel</span><span class="tag g">HA Cluster</span>
+        <span class="tag v">RAID Storage</span><span class="tag g">LibreNMS</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">Project 003 · Ongoing</div>
+      <h3>DevOps &amp; Cloud Automation Lab</h3>
+      <div class="proj-loc">📍 Personal Lab / FAST-NU Infrastructure</div>
+      <p>Built CI/CD pipelines with Jenkins and Argo Workflows. Containerized applications with Docker and Kubernetes (Helm, Minikube). Automated network configurations with Ansible playbooks. Set up real-time monitoring dashboards using Grafana and Netdata across multi-vendor devices.</p>
+      <div class="proj-tags">
+        <span class="tag v">Docker</span><span class="tag v">Kubernetes</span>
+        <span class="tag v">Jenkins</span><span class="tag v">Ansible</span>
+        <span class="tag v">Grafana</span><span class="tag c">Azure AKS</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">Project 004 · 2024</div>
+      <h3>Microsoft 365 &amp; Google Workspace Administration</h3>
+      <div class="proj-loc">📍 FAST National University — All Campuses</div>
+      <p>Full M365 administration for university users: licensing, Exchange Online, Teams, shared mailboxes, Azure AD integration, and device policies. Parallel management of Google Workspace OUs, groups, and devices. Reduced IT resolution time significantly through centralized identity management.</p>
+      <div class="proj-tags">
+        <span class="tag c">M365</span><span class="tag c">Exchange Online</span>
+        <span class="tag c">Azure AD</span><span class="tag g">Google Workspace</span>
+        <span class="tag g">Teams Admin</span><span class="tag o">Device Policies</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="sec-label">// 04 — certifications</div>
+  <h2 class="sec-title">Professional <span>Certifications</span></h2>
+  <p class="sec-sub">Industry-recognized credentials across networking, cloud, security, and infrastructure.</p>
+  <div class="cert-grid">
+    <div class="cert-card"><span class="cert-ico">🏅</span><div class="cert-name">CCNA</div><div class="cert-issuer">Cisco · Corvit Lahore</div></div>
+    <div class="cert-card"><span class="cert-ico">🏆</span><div class="cert-name">CCNP</div><div class="cert-issuer">Cisco · Corvit Lahore</div></div>
+    <div class="cert-card"><span class="cert-ico">☁️</span><div class="cert-name">Azure AZ-900</div><div class="cert-issuer">Microsoft · Corvit Lahore</div></div>
+    <div class="cert-card"><span class="cert-ico">🔥</span><div class="cert-name">NSE Firewall</div><div class="cert-issuer">Fortinet · Corvit Lahore</div></div>
+    <div class="cert-card"><span class="cert-ico">🌐</span><div class="cert-name">Aviatrix MCNA</div><div class="cert-issuer">Aviatrix Certified</div></div>
+    <div class="cert-card"><span class="cert-ico">🔒</span><div class="cert-name">Cyber Security</div><div class="cert-issuer">NAVTTC Pakistan</div></div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">// 05 — contact</div>
+  <h2 class="sec-title" style="text-align:center">Get In <span>Touch</span></h2><br>
+  <div class="contact-wrap">
+    <p>Looking for an IT &amp; Network Engineer who handles everything from firewall policies to Kubernetes clusters? I'm actively seeking roles in Pakistan and open to full-time, contract, or consulting opportunities.</p>
+    <div class="contact-links">
+      <a href="mailto:dmharoonhaider@gmail.com" class="c-link">✉ dmharoonhaider@gmail.com</a>
+      <a href="tel:+923071840127" class="c-link">📞 +92 307-1840127</a>
+      <a href="https://linkedin.com/in/haroonhaider-it" target="_blank" class="c-link">🔗 haroonhaider-it</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 HAROON HAIDER — IT &amp; NETWORK ENGINEER — FAISALABAD, PAKISTAN</footer>
+
+</body>
+</html>
